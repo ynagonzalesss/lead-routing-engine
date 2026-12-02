@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://triagely-demo.vercel.app/og.jpg">
 <meta property="og:url" content="https://triagely-demo.vercel.app">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ a:hover{text-decoration:underline}
 .app{display:grid;grid-template-columns:232px 1fr;height:100vh}
 .side{border-right:1px solid var(--line);background:var(--sunk);display:flex;flex-direction:column;padding:14px 10px}
 .logo{display:flex;align-items:center;gap:9px;padding:4px 8px 16px;font-weight:700;font-size:17px;letter-spacing:-.01em}
-.logo svg{width:30px;height:30px;margin:-4px -2px -4px -4px}
+.logo img{width:32px;height:32px;margin:-4px -1px -4px -4px}
 .logo span{font-weight:700;font-size:19px;letter-spacing:-.03em}
 .navgroup{margin-bottom:18px}
 .navgroup p{font-size:12px;color:var(--muted);padding:0 8px 4px}
@@ -182,17 +182,7 @@ dd.u{color:var(--faint)}
 <body>
 <div class="app">
   <aside class="side">
-    <div class="logo"><svg viewBox="0 0 160 160" fill="none"><g transform="translate(0 6)">
-<g>
-<path d="M24 42 C24 25 48 13 80 13 C112 13 136 25 136 42 C136 49 132 56 126 64 L103 94 C98 101 94 108 94 117 L94 132 L66 132 L66 117 C66 108 62 101 57 94 L34 64 C28 56 24 49 24 42Z" fill="#F4F0E8"/>
-<path d="M34 43 C44 31 60 26 80 26 C100 26 116 31 126 43 C122 51 115 59 107 69 L95 84 C91 90 87 98 87 108 L73 108 C73 98 69 90 65 84 L53 69 C45 59 38 51 34 43Z" fill="#17191D"/>
-<g fill="#777A7C">
-<circle cx="49" cy="43" r="3.1"/><circle cx="64" cy="38" r="3.1"/><circle cx="80" cy="36" r="3.1"/><circle cx="96" cy="38" r="3.1"/><circle cx="111" cy="43" r="3.1"/>
-<circle cx="58" cy="53" r="3.1"/><circle cx="73" cy="49" r="3.1"/><circle cx="89" cy="49" r="3.1"/><circle cx="104" cy="53" r="3.1"/>
-<circle cx="68" cy="64" r="3.1"/><circle cx="83" cy="61" r="3.1"/><circle cx="97" cy="64" r="3.1"/>
-</g>
-<g fill="#F06A50"><circle cx="111" cy="63" r="3.4"/><circle cx="101" cy="75" r="3.4"/><circle cx="91" cy="87" r="3.4"/><path d="M73 108 H87 V132 H73 Z"/><path d="M73 132 H87 V142 Q87 146 83 146 H77 Q73 146 73 142Z"/></g>
-</g></g></svg><span>triagely</span></div>
+    <div class="logo"><img src="/brand/triagely_mark.png" alt="" width="32" height="32"><span>triagely</span></div>
     <div class="navgroup">
       <button class="nav on" data-view="inbox"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9.5V13h12V9.5M2 9.5 4 3h8l2 6.5M2 9.5h3.5l1 1.5h3l1-1.5H14"/></svg>Inbox<span class="ct" id="ct-all"></span></button>
       <button class="nav" data-view="routing"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3h3v10h-3zM6.5 3h3v6h-3zM10.5 3h3v8h-3z"/></svg>Routing</button>
