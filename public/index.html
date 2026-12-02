@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Triagely · Lead triage</title>
+<title>Triagely · Filter. Prioritize. Act.</title>
 <meta name="description" content="Triagely scores and routes inbound leads with a fixed rubric, quoted evidence and prompt-injection screening.">
 <meta property="og:title" content="Triagely · Lead triage">
 <meta property="og:description" content="Inbound leads scored on a fixed rubric, every signal backed by a quote, injection attempts sent to a human.">
 <meta property="og:image" content="https://triagely-demo.vercel.app/og.jpg">
 <meta property="og:url" content="https://triagely-demo.vercel.app">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F6F5F2;--surface:#FFFFFF;--sunk:#FAF9F7;--line:#E4E1DB;--line-2:#D6D2CA;
   --text:#1C1A17;--text-2:#4A4640;--muted:#7A746B;--faint:#A8A29A;
-  --accent:#23408E;--accent-bg:#EEF1FA;
+  --accent:#17191D;--accent-bg:#F3F1EC;--coral:#F06A50;
   --priority:#1F7A4D;--review:#A8640A;--nurture:#2F5BC4;--discard:#8B857C;--duplicate:#6A4DB5;--error:#B3362B;
   --sans:'Schibsted Grotesk',-apple-system,'Segoe UI',sans-serif;--mono:'Martian Mono',ui-monospace,Menlo,monospace;
 }
@@ -26,14 +26,15 @@ html,body{height:100%}
 body{background:var(--bg);color:var(--text);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
-a{color:var(--accent);text-decoration:none}
+a{color:#C2452E;text-decoration:none}
 a:hover{text-decoration:underline}
 [hidden]{display:none!important}
 
 .app{display:grid;grid-template-columns:232px 1fr;height:100vh}
 .side{border-right:1px solid var(--line);background:var(--sunk);display:flex;flex-direction:column;padding:14px 10px}
 .logo{display:flex;align-items:center;gap:9px;padding:4px 8px 16px;font-weight:700;font-size:17px;letter-spacing:-.01em}
-.logo svg{width:22px;height:22px}
+.logo svg{width:30px;height:30px;margin:-4px -2px -4px -4px}
+.logo span{font-weight:700;font-size:19px;letter-spacing:-.03em}
 .navgroup{margin-bottom:18px}
 .navgroup p{font-size:12px;color:var(--muted);padding:0 8px 4px}
 .nav{display:flex;align-items:center;gap:9px;width:100%;padding:6px 8px;border-radius:6px;color:var(--text-2);font-weight:500;text-align:left}
@@ -55,7 +56,7 @@ a:hover{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface);font-weight:500;font-size:13px;white-space:nowrap}
 .btn:hover{background:var(--sunk)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:#1C3576}
+.btn.primary:hover{background:#2C2F35}
 .view{flex:1;min-height:0;display:flex}
 
 .tablewrap{flex:1;min-width:0;overflow:auto;background:var(--surface)}
@@ -66,7 +67,8 @@ th{position:sticky;top:0;background:var(--sunk);text-align:left;font-weight:500;
 td{padding:9px 12px;border-bottom:1px solid #EFECE7;vertical-align:middle;white-space:nowrap}
 tbody tr{cursor:pointer}
 tbody tr:hover td{background:#FAF9F6}
-tbody tr.sel td{background:var(--accent-bg)}
+tbody tr.sel td{background:#F3F1EC;box-shadow:inset 0 0 0 0 transparent}
+tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--coral)}
 td.lead b{font-weight:600;display:block}
 td.lead small{color:var(--muted);font-size:12.5px}
 .cell-mute{color:var(--muted)}
@@ -164,10 +166,10 @@ dd.u{color:var(--faint)}
 .modal-b .full{grid-column:1/-1}
 .modal-b label{display:block;font-size:12.5px;color:var(--text-2);font-weight:500;margin-bottom:4px}
 .modal-b input,.modal-b textarea{width:100%;border:1px solid var(--line-2);border-radius:6px;padding:8px 10px;outline:0;font-size:14px;resize:vertical;background:var(--surface)}
-.modal-b input:focus,.modal-b textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.modal-b input:focus,.modal-b textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px #FDE8E3}
 .examples{display:flex;gap:6px;flex-wrap:wrap}
 .examples button{font-size:12.5px;padding:4px 9px;border:1px solid var(--line-2);border-radius:5px;color:var(--text-2)}
-.examples button:hover{border-color:var(--accent);color:var(--accent)}
+.examples button:hover{border-color:var(--coral);color:#C2452E}
 .modal-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line);background:var(--sunk)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1E1D1B;color:#F2EFE9;padding:9px 14px;border-radius:7px;font-size:13px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
@@ -180,7 +182,17 @@ dd.u{color:var(--faint)}
 <body>
 <div class="app">
   <aside class="side">
-    <div class="logo"><svg viewBox="0 0 28 28" fill="none"><rect x="2" y="4" width="24" height="3.6" rx="1.8" fill="#1C1A17"/><rect x="6" y="10.2" width="16" height="3.6" rx="1.8" fill="#1C1A17" opacity=".7"/><rect x="9.5" y="16.4" width="9" height="3.6" rx="1.8" fill="#1C1A17" opacity=".45"/><rect x="12" y="22.6" width="4" height="3.6" rx="1.8" fill="#1F7A4D"/></svg>Triagely</div>
+    <div class="logo"><svg viewBox="0 0 160 160" fill="none"><g transform="translate(0 6)">
+<g>
+<path d="M24 42 C24 25 48 13 80 13 C112 13 136 25 136 42 C136 49 132 56 126 64 L103 94 C98 101 94 108 94 117 L94 132 L66 132 L66 117 C66 108 62 101 57 94 L34 64 C28 56 24 49 24 42Z" fill="#F4F0E8"/>
+<path d="M34 43 C44 31 60 26 80 26 C100 26 116 31 126 43 C122 51 115 59 107 69 L95 84 C91 90 87 98 87 108 L73 108 C73 98 69 90 65 84 L53 69 C45 59 38 51 34 43Z" fill="#17191D"/>
+<g fill="#777A7C">
+<circle cx="49" cy="43" r="3.1"/><circle cx="64" cy="38" r="3.1"/><circle cx="80" cy="36" r="3.1"/><circle cx="96" cy="38" r="3.1"/><circle cx="111" cy="43" r="3.1"/>
+<circle cx="58" cy="53" r="3.1"/><circle cx="73" cy="49" r="3.1"/><circle cx="89" cy="49" r="3.1"/><circle cx="104" cy="53" r="3.1"/>
+<circle cx="68" cy="64" r="3.1"/><circle cx="83" cy="61" r="3.1"/><circle cx="97" cy="64" r="3.1"/>
+</g>
+<g fill="#F06A50"><circle cx="111" cy="63" r="3.4"/><circle cx="101" cy="75" r="3.4"/><circle cx="91" cy="87" r="3.4"/><path d="M73 108 H87 V132 H73 Z"/><path d="M73 132 H87 V142 Q87 146 83 146 H77 Q73 146 73 142Z"/></g>
+</g></g></svg><span>triagely</span></div>
     <div class="navgroup">
       <button class="nav on" data-view="inbox"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9.5V13h12V9.5M2 9.5 4 3h8l2 6.5M2 9.5h3.5l1 1.5h3l1-1.5H14"/></svg>Inbox<span class="ct" id="ct-all"></span></button>
       <button class="nav" data-view="routing"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3h3v10h-3zM6.5 3h3v6h-3zM10.5 3h3v8h-3z"/></svg>Routing</button>
