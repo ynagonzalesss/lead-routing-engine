@@ -11,6 +11,17 @@ an LLM, scores it against an ICP with a deterministic (auditable) rubric, and
 routes it to the right queue — while treating everything a stranger typed into
 a web form as untrusted input, because on the public internet, it is.
 
+## Live demo: Triagely
+
+**[triagely.vercel.app](https://triagely.vercel.app)** runs this engine on all 40 eval leads, with a
+stage-by-stage pipeline trace, evidence highlighting, a prompt-injection playground and a live rubric tuner.
+
+The demo swaps the LLM extraction step for `lead_engine/rules_extractor.py`, a deterministic
+extractor that returns the same v2 schema and passes the same grounding check, so it costs $0 to run.
+Scoring, routing, sanitisation, dedup and owner assignment are the production modules. It matches
+38/40 expected routes; the 2 differences are documented in the demo (a dedup catch and a
+truncation-by-design case). The same extractor doubles as an automatic fallback if the LLM is unavailable.
+
 ## The business problem
 
 Sales teams lose hours per week manually researching new leads, deciding how

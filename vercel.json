@@ -1,0 +1,4 @@
+{
+  "outputDirectory": "public",
+  "functions": { "api/triage.py": { "includeFiles": "{src,data,config,schemas,prompts}/**" } }
+}
