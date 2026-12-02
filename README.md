@@ -13,7 +13,7 @@ a web form as untrusted input, because on the public internet, it is.
 
 ## Live demo: Triagely
 
-**[triagely.vercel.app](https://triagely.vercel.app)** runs this engine on all 40 eval leads, with a
+**[triagely-demo.vercel.app](https://triagely-demo.vercel.app)** runs this engine on all 40 eval leads, with a
 stage-by-stage pipeline trace, evidence highlighting, a prompt-injection playground and a live rubric tuner.
 
 The demo swaps the LLM extraction step for `lead_engine/rules_extractor.py`, a deterministic
