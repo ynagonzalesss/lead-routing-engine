@@ -38,3 +38,4 @@ ignore = ["S101"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S105", "S106", "S101"]
+"src/lead_engine/rules_extractor.py" = ["E501"]  # long keyword regex patterns
