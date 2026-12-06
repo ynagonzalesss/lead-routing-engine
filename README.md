@@ -22,6 +22,9 @@ Scoring, routing, sanitisation, dedup and owner assignment are the production mo
 38/40 expected routes; the 2 differences are documented in the demo (a dedup catch and a
 truncation-by-design case). The same extractor doubles as an automatic fallback if the LLM is unavailable.
 
+**Want to use it with your own lead form?** Follow **[SETUP.md](SETUP.md)** to connect Triagely to your form,
+your sales reps and Slack in about 30 minutes, with no API key needed.
+
 ## The business problem
 
 Sales teams lose hours per week manually researching new leads, deciding how

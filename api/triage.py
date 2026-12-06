@@ -10,6 +10,7 @@ slot. No API keys, no network calls, no per-lead cost.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from contextlib import contextmanager
@@ -133,7 +134,10 @@ def run_eval(rubric: dict | None = None) -> dict:
 
 def run_one(data: dict) -> dict:
     fields = {k: str(data.get(k, ""))[:4000] for k in LEAD_FIELDS}
-    lead = Lead(lead_id="CUSTOM", **fields)
+    # Stable id per email, so the same person is always routed to the same owner.
+    key = fields["email"].strip().lower() or fields["name"].strip().lower()
+    lead_id = "C-" + hashlib.sha256(key.encode()).hexdigest()[:8] if key else "CUSTOM"
+    lead = Lead(lead_id=lead_id, **fields)
     return trace(lead, make_deps())
 
 
